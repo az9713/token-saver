@@ -525,6 +525,22 @@ sys.stderr.write("Selected 1 passage(s): 1,762 of 7,430 source bytes; "
     </div>
   </div>
 
+  <h2>Triggering it in Claude Code</h2>
+  <p>Two ways: name it, or describe the pain — the skill's description matches on plan limits, long chats, large files, and cost.</p>
+  <div class="pipe">Explicit
+  "Use the token-saver skill for this job."
+  "Use token saver: summarize the decisions in meeting-notes/2026-07/."
+
+Implicit — the description matches the phrasing
+  "I keep hitting my plan limits. Find what we decided about the
+   Wednesday deadline in transcripts/ without reading whole files."
+  "This chat is getting long and expensive. Continue the report we
+   agreed on, but only change the intro — don't rebuild the rest."
+  "What does this 2 MB log say about the auth failures?
+   Keep token use low."
+  "Rewrite this workflow so it burns fewer tokens."</div>
+  <p>What you'll see it do: run <code>rg</code> and <code>select_context.py</code> before opening files, send a small packet to a worker instead of the full source, save your accepted result under <code>.token-saver/</code> and revise from that, keep answers to the requested length, and refuse to retry oversized calls.</p>
+
   <h2>Critique</h2>
   <div class="verdict">
     <p><b>Verdict:</b> the ideas are sound and mostly not new — search-before-read, carry state not transcript, lazy tool loading are established practice. The value is packaging them as standing instructions an agent actually follows mid-job, plus two genuinely useful scripts. The engineering is honest but the retrieval is naive, and the headline numbers rest on a single measured job.</p>

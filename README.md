@@ -31,6 +31,28 @@ Plus the accounting rule over all eight: **count the whole job** (fresh input, c
 
 The web guide expands these into 15 moves grouped by which cost they attack: stop carrying old conversation (edit/rewind, batch related questions, clean tasks, carry the result), load less (search before reading, lightest source form, settled procedures as code, return accepted answers), stop paying for waste (lazy tools, clean up old tool output, right-sized answers, whole-job model routing, hard stops on retries), cache last, and — beyond what any skill can do — a pre-call gateway (his "Ringer" project, currently Codex CLI only).
 
+## Triggering the skill in Claude Code
+
+Once installed (unzip to `~/.claude/skills/token-saver/`), the skill fires two ways: name it explicitly, or phrase the request so it matches the skill's description (plan limits, long chats, large files, lowering cost).
+
+**Explicit — name it:**
+
+> Use the token-saver skill for this job.
+
+> Use token saver: summarize the decisions in `meeting-notes/2026-07/`.
+
+**Implicit — describe the pain and it matches:**
+
+> I keep hitting my plan limits. Find what we decided about the Wednesday deadline in `transcripts/` without reading the whole files.
+
+> This chat is getting long and expensive. Continue the report we agreed on, but only change the intro to mention Q3 — don't rebuild the rest.
+
+> What does this 2 MB log say about the auth failures? Keep token use low.
+
+> Rewrite this workflow so it burns fewer tokens.
+
+**What you'll see it do:** run `rg`/`select_context.py` before opening files, send a small packet to a worker instead of the full source, save your accepted result under `.token-saver/` and revise from that, keep answers to the length you asked, and refuse to retry oversized calls.
+
 ## What's in this repo
 
 [`index.html`](index.html) — a single-page explainer ([view it live](https://az9713.github.io/token-saver/)) with:
